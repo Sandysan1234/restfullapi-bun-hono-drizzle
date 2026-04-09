@@ -1,0 +1,24 @@
+# deps
+node_modules/
+
+.env
+# build output
+migrations/
+dist/
+build/
+log/
+coverage/
+.vscode/
+.idea/
+.DS_Store
+*.log
+*.tsbuildinfo
+*.env
+# OS generated files
+Thumbs.db
+Desktop.ini
+# Optional npm cache directory
+.npm
+# Optional eslint cache
+.eslintcache
+bun.lock
