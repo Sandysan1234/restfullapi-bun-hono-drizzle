@@ -7,14 +7,10 @@ export const insertItemCategoryRequestSchema = z.object({
   description: z.string().optional(),
 });
 
-export const updateItemCategoryRequestSchema = insertItemCategoryRequestSchema
-  .partial()
-  .extend({
-    id: z.number().min(1, "id item categories required"),
-  });
+export const updateItemCategoryRequestSchema =
+  insertItemCategoryRequestSchema.partial();
 
 export const itemCategoryIdParamSchema = z.object({ id: z.number() });
-
 
 // Validator
 export const validateInsertItemCategory = zValidator(

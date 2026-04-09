@@ -1,10 +1,11 @@
 import { Hono } from "hono";
-import { itemCategories } from "./routes/item-categories";
+import { itemCategoriesRouter } from "./routes/item-categories-router";
 import { authMiddleware } from "./middleware/auth-middleware";
 
 import { bearerAuth } from "hono/bearer-auth";
 import { logger as loggerMiddleware } from "hono/logger";
 import { itemsRouter } from "./routes/items-router";
+import { itemExtrasRouter } from "./routes/item-extras-router";
 const app = new Hono();
 
 // global middleware
@@ -17,7 +18,8 @@ app.get("/", (c) => {
 app.use("/api/items/*", authMiddleware);
 
 app.route("/api/items", itemsRouter);
-app.route("/api/item-categories", itemCategories);
+app.route("/api/item-categories", itemCategoriesRouter);
+app.route("/api/item-extras", itemExtrasRouter);
 
 export default {
   port: process.env.PORT,

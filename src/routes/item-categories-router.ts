@@ -12,7 +12,7 @@ import { db } from "../db/conn";
 import { itemCategoriesTable } from "../db/schema";
 import itemsCategoriesHandler from "../handlers/item-categories-handler";
 
-export const itemCategories = new Hono()
+export const itemCategoriesRouter = new Hono()
 
   /**
    * [Method]: POST
@@ -21,20 +21,40 @@ export const itemCategories = new Hono()
    * [Validation Schema]: insertItemsRequestSchema
    * [Description]: Insert new item
    */
-  // .post("/", validateInsertItemCategory, itemCategoriesHandler.create)
 
   .post("/", validateInsertItemCategory, itemsCategoriesHandler.create)
   /**
-   * [Method]: POST
-   * [Path]: "/api/items"
+   * [Method]: GET
+   * [Path]: "/api/item-categories"
+   * [Service Handler]: itemsCategoriesHandler.getAll
+   * [Description]: Get All Item Categories
+   */
+  .get("/", itemsCategoriesHandler.getAll)
+  /**
+   * [Method]: GET
+   * [Path]: "/:id{[0-9]+}"
    * [Request Body]: JSON
    * [Validation Schema]: insertItemsRequestSchema
    * [Description]: Insert new item
    */
-  .get("/", itemsCategoriesHandler.getAll)
+  .get("/:id{[0-9]+}", validateIdItemCategory, itemsCategoriesHandler.getById)
+  /**
+   * [Method]: GET
+   * [Path]: "/api/item-categories"
+   * [Request Body]: JSON
+   * [Validation Schema]: insertItemsRequestSchema
+   * [Description]: Insert new item
+   */
   .patch(
     "/:id{[0-9]+}",
     validateUpdateItemCategory,
     itemsCategoriesHandler.update,
   )
-  .delete("/:id{[0-9]+}",validateIdItemCategory);
+  /**
+   * [Method]: GET
+   * [Path]: "/api/item-categories"
+   * [Request Body]: JSON
+   * [Validation Schema]: insertItemsRequestSchema
+   * [Description]: Insert new item
+   */
+  .delete("/:id{[0-9]+}", validateIdItemCategory, itemsCategoriesHandler.del);

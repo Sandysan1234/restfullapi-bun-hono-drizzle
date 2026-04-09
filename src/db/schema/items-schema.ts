@@ -25,6 +25,7 @@ export const itemsTable = pgTable("items", {
 export type InsertItems = typeof itemsTable.$inferInsert;
 export type SelectItems = typeof itemsTable.$inferSelect;
 
+// Item Categories Schema
 export const itemCategoriesTable = pgTable("item_categories", {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
   name: varchar({ length: 255 }).notNull(),
@@ -37,3 +38,16 @@ export const itemCategoriesTable = pgTable("item_categories", {
 
 export type InsertItemCategories = typeof itemCategoriesTable.$inferInsert;
 export type SelectItemCategories = typeof itemCategoriesTable.$inferSelect;
+
+export const itemExtrasTable = pgTable("item_extras", {
+  id: integer().primaryKey().generatedAlwaysAsIdentity(),
+  name: varchar({ length: 255 }).notNull(),
+  price: numeric({ precision: 10, scale: 3 }),
+  status: smallserial().notNull(),
+  created_at: timestamp({ precision: 6, withTimezone: true }).defaultNow(),
+  updated_at: timestamp({ precision: 6, withTimezone: true }).defaultNow(),
+});
+
+export type InsertItemExtras = typeof itemExtrasTable.$inferInsert;
+export type SelectItemExtras = typeof itemExtrasTable.$inferSelect;
+

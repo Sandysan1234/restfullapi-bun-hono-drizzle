@@ -23,6 +23,19 @@ const getAll = async (c: Context) => {
   return res.success(c, data, "get all data succesfully");
 };
 
+const getById = async (c: Context) => {
+  const id = Number(c.req.param("id"));
+
+  const result = await db
+    .select()
+    .from(itemCategoriesTable)
+    .where(eq(itemCategoriesTable.id, id));
+  if (result.length === 0) {
+    return res.error(c, "Item not found", 404);
+  }
+  return res.success(c, result, "Data retrieved successfully");
+};
+
 const update = async (c: Context) => {
   const id = Number(c.req.param("id"));
   // console.log(typeof(id));
@@ -63,6 +76,7 @@ const del = async (c: Context) => {
 export default {
   create,
   getAll,
+  getById,
   update,
   del,
 };

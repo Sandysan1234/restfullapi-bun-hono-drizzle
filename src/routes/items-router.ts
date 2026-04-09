@@ -41,7 +41,12 @@ itemsRouter.get("/", itemsHandler.getAll);
  * [Service Handler]: itemsHandler.update
  * [Description]: Update single item by id
  */
-itemsRouter.patch("/:id{[0-9]+}", validateUpdateItems, itemsHandler.update);
+itemsRouter.patch(
+  "/:id{[0-9]+}",
+  validateItemIdParam,  //????????????
+  validateUpdateItems,
+  itemsHandler.update,
+);
 
 /**
  * [Method]: DELETE
